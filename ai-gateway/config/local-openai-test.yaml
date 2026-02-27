@@ -1,0 +1,19 @@
+# 仅用 OpenAI Key 本地快速测试
+# 关闭认证，网关使用环境变量 OPENAI_API_KEY 转发到 OpenAI
+# 仅 stdout，不连 OTLP（避免本机未起 collector 时 4317 connection refused）
+telemetry:
+  level: "info,ai_gateway=trace"
+  exporter: stdout
+
+helicone:
+  base-url: "http://localhost:8585"
+  websocket-url: "ws://localhost:8585/ws/v1/router/control-plane"
+  features: all
+
+routers:
+  default:
+    load-balance:
+      chat:
+        strategy: model-latency
+        models:
+          - openai/gpt-4o-mini

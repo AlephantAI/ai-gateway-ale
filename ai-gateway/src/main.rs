@@ -109,7 +109,8 @@ async fn run_app(config: Config) -> Result<(), RuntimeError> {
     let mut shutting_down = false;
     let helicone_config = config.helicone.clone();
     let app = App::new(config).await?;
-    let config = app.state.config();
+    let state = app.state.clone();
+    let config = state.config();
     let health_monitor = HealthMonitor::new(app.state.clone());
     let rate_limit_monitor = RateLimitMonitor::new(app.state.clone());
     let control_plane_state = app.state.0.control_plane_state.clone();
@@ -182,6 +183,11 @@ async fn run_app(config: Config) -> Result<(), RuntimeError> {
         tasks.push("rate-limiting-cleanup");
     }
 
+    info!(
+        helicone_features = ?config.helicone.features,
+        auth_enabled = config.helicone.is_auth_enabled(),
+        "resolved helicone config"
+    );
     info!(tasks = ?tasks, "starting services");
 
     while let Some((service, result)) = meltdown.next().await {

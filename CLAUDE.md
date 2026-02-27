@@ -30,6 +30,8 @@ cargo clippy
 
 This is an LLM proxy/router service that forwards API requests to providers like OpenAI and Anthropic. It handles load balancing, rate limiting, and request transformation between API formats.
 
+**Detailed docs (structure, architecture, config, development, extension):** see [docs/README.md](docs/README.md). Sections: 01-入门, 02-架构与设计, 03-模块与目录, 04-配置与运行, 05-开发与扩展, 06-附录.
+
 ### Core Components
 
 1. **App Structure**:
